@@ -1,0 +1,242 @@
+:root {
+    --primary: 250, 84%, 54%;
+    --primary-dark: 250, 84%, 40%;
+    --background: 240, 10%, 96%;
+    --card-bg: 0, 0%, 100%;
+    --text-main: 220, 20%, 20%;
+    --text-muted: 220, 10%, 50%;
+    --border: 220, 20%, 90%;
+    --shadow: 0 10px 30px -10px hsla(var(--primary), 0.2);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: hsl(var(--background));
+    color: hsl(var(--text-main));
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.main-container {
+    width: 100%;
+    max-width: 400px;
+    margin-top: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: hsl(var(--primary-dark));
+    margin-bottom: 0.25rem;
+}
+
+header p {
+    color: hsl(var(--text-muted));
+    font-size: 0.95rem;
+}
+
+.card {
+    background: hsl(var(--card-bg));
+    padding: 2rem;
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: hsl(var(--text-main));
+}
+
+input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid hsl(var(--border));
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: hsl(var(--background));
+}
+
+input:focus {
+    outline: none;
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 0 4px hsla(var(--primary), 0.1);
+    background: white;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+#generateBtn {
+    background: hsl(var(--primary));
+    color: white;
+    margin-top: 0.5rem;
+}
+
+#generateBtn:hover {
+    background: hsl(var(--primary-dark));
+}
+
+.qr-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    position: relative;
+    padding: 1rem;
+    background: white;
+    border-radius: 16px;
+    border: 1px solid hsl(var(--border));
+}
+
+#qrcode {
+    padding: 10px;
+    background: white;
+    /* Ensure clean QR background */
+}
+
+/* Ensure QRCode library generated image scales */
+#qrcode img {
+    margin: 0 auto;
+    display: block;
+    max-width: 100%;
+    height: auto !important;
+}
+
+.upi-watermark {
+    display: none;
+    /* Can be enabled if needed, but QRCode lib handles raw QR */
+}
+
+.payment-details {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px dashed hsl(var(--border));
+}
+
+.payment-details h3 {
+    font-size: 2rem;
+    color: hsl(var(--primary-dark));
+    margin-bottom: 0.25rem;
+}
+
+.payment-details p {
+    font-weight: 500;
+}
+
+.ref-id {
+    font-size: 0.8rem;
+    color: hsl(var(--text-muted));
+    margin-top: 0.5rem;
+    font-family: monospace;
+    background: hsl(var(--background));
+    padding: 4px 8px;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.action-btn {
+    text-align: center;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+}
+
+.action-btn.primary {
+    background: hsl(var(--primary));
+    color: white;
+}
+
+.action-btn.secondary {
+    background: hsla(var(--primary), 0.1);
+    color: hsl(var(--primary-dark));
+}
+
+.text-btn {
+    background: none;
+    color: hsl(var(--text-muted));
+    font-size: 0.9rem;
+    padding: 8px;
+}
+
+.text-btn:hover {
+    color: hsl(var(--text-main));
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.output-section {
+    animation: fadeIn 0.4s ease-out;
+}
+
+footer {
+    text-align: center;
+    margin-top: 2rem;
+    color: hsl(var(--text-muted));
+    font-size: 0.85rem;
+    font-weight: 500;
+}

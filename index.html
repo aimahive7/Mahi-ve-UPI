@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahive UPI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
+        integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+
+<body>
+    <div class="main-container">
+        <header>
+            <h1>Mahive UPI</h1>
+            <p>Generate QR & Pay Instantly</p>
+        </header>
+
+        <div class="card input-section">
+            <div class="form-group">
+                <label for="payeeName">Payee Name (Optional)</label>
+                <input type="text" id="payeeName" placeholder="e.g. John Doe">
+            </div>
+
+            <div class="form-group">
+                <label for="upiId">UPI ID (VPA) *</label>
+                <input type="text" id="upiId" placeholder="e.g. john@upi" required>
+            </div>
+
+            <div class="form-group">
+                <label for="amount">Amount (INR) (Optional)</label>
+                <input type="number" id="amount" placeholder="e.g. 500" min="1">
+            </div>
+
+            <div class="form-group">
+                <label for="note">Transaction Note (Optional)</label>
+                <input type="text" id="note" placeholder="e.g. Dinner split">
+            </div>
+
+            <button id="generateBtn">Generate QR Code</button>
+        </div>
+
+        <div class="card output-section" id="outputSection" style="display: none;">
+            <div class="qr-wrapper">
+                <div id="qrcode"></div>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo-vector.svg" alt="UPI Logo"
+                    class="upi-watermark">
+            </div>
+
+            <div class="payment-details">
+                <h3 id="displayAmount">₹0</h3>
+                <p id="displayName">Paying: --</p>
+                <p class="ref-id">Ref: <span id="transRef">--</span></p>
+            </div>
+
+            <div class="actions">
+                <a href="#" id="payLink" class="action-btn primary" target="_blank">Pay via App</a>
+                <button id="shareBtn" class="action-btn secondary">Copy Link</button>
+            </div>
+
+            <button id="resetBtn" class="text-btn">Create New Payment</button>
+        </div>
+
+        <footer>
+            <p>&copy; Mahive</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
